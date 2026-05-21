@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard User - FitSnap</title>
+    <link rel="stylesheet" href="bootsrap-file/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/kesehatan/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top" style="background-color: rgba(2, 2, 124, 0.95); box-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+    <div class="container">
+        <a class="navbar-brand text-white fw-bold fs-4" href="index.html">FitSnap</a>
+
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link text-white fw-semibold" href="index.html">Beranda</a>
+            <a class="nav-link text-white" href="#" onclick="logout(event)">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<!-- PROFILE SECTION -->
+<section id="tentangkami" class="py-5 text-white" style="background: linear-gradient(135deg, rgba(2, 2, 124, 1) 0%, rgba(10, 10, 180, 1) 100%);">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold fs-1">Profil Pengguna</h2>
+
+        <div class="row align-items-center justify-content-center">
+            <!-- Untuk Logo -->
+            <div class="col-md-3 mb-4 mb-md-0 text-center">
+                <div class="p-2 bg-white rounded-circle d-inline-block shadow">
+                    <img src="assets/kesehatan/logo.png" class="rounded-circle img-fluid" style="max-width: 130px;" alt="Logo">
+                </div>
+            </div>
+
+            <!-- Untuk Teks Dinamis -->
+            <div class="col-md-6 text-center text-md-start">
+                <h2 class="fw-bold" id="profileNama" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Halo, User!</h2>
+                <p class="fs-5 mb-1 text-white-50" id="profileEmail">user@email.com</p>
+                <span class="badge bg-warning text-dark px-3 py-2 fw-bold shadow-sm">STATUS: MEMBER FITSNAP</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FORM CEK BMI SECTION -->
+<section id="cek-bmi" class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-lg border-0 rounded-4 p-4">
+                    <h3 class="text-center mb-4 fw-bold" style="color: rgba(2, 2, 124, 1);">Kalkulator BMI</h3>
+                    
+                    <form id="formBMI">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Berat Badan (kg)</label>
+                            <input type="number" id="berat" class="form-control form-control-lg" placeholder="Contoh: 60" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Tinggi Badan (cm)</label>
+                            <input type="number" id="tinggi" class="form-control form-control-lg" placeholder="Contoh: 165" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-lg text-white w-100 mb-3 fw-bold shadow" style="background-color: rgba(2, 2, 124, 1);">Hitung & Simpan Data</button>
+                    </form>
+
+                    <!-- Tempat Menampilkan Hasil Hitung BMI Singkat -->
+                    <div id="hasilBMI" class="p-3 rounded-3 text-center d-none shadow-sm">
+                        <h4 class="mb-1 fw-bold fs-2" id="bmiNilai">00.0</h4>
+                        <p class="mb-0 fw-bold fs-5" id="bmiStatus">Status</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION RIWAYAT KESEHATAN BMI - GRADASI PREMIUM FULL WIDTH -->
+<section id="riwayat-kesehatan" class="py-5 bg-light border-top">
+    <div class="container-fluid px-0"> 
+        
+        <!-- Card Utama dengan Gradasi Biru Tua Mengkilap -->
+        <div class="card border-0 rounded-0 shadow-lg text-white" style="background: linear-gradient(135deg, rgba(2, 2, 124, 1) 0%, rgba(15, 15, 170, 1) 100%);">
+            <div class="card-body p-4 p-md-5">
+                <div class="container"> 
+                    
+                    <!-- Header Riwayat -->
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center border-bottom border-white border-opacity-25 pb-4 mb-4">
+                        <h2 class="fw-bold fs-1 mb-3 mb-md-0" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.4);">
+                            <i class="bi bi-clock-history text-warning me-2"></i>Riwayat Kesehatan Anda
+                        </h2>
+                        <!-- Tombol Hapus Riwayat -->
+                        <button class="btn btn-danger btn-lg fw-bold px-4 py-2 rounded-pill shadow" onclick="hapusRiwayat()">
+                            <i class="bi bi-trash-fill me-2"></i>Hapus Semua Riwayat
+                        </button>
+                    </div>
+
+                    <!-- Notifikasi Glow Info Local Storage -->
+                    <div class="card border-0 rounded-4 mb-5 shadow" style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); box-shadow: 0 0 15px rgba(255,255,255,0.2) !important;">
+                        <div class="card-body p-4 text-center">
+                            <h4 class="text-warning fw-bold mb-2"><i class="bi bi-shield-fill-check me-2"></i>DATA TERPANTAU DAN AMAN!</h4>
+                            <p class="mb-0 fs-5 text-white fw-light" style="line-height: 1.6;">
+                                Seluruh berkas data pemeriksaan medis Anda telah berhasil dikonversi dan <strong>tersimpan aman ke dalam Local Storage database browser lokal</strong> komputer Anda secara permanen.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3 class="fw-bold text-white mb-4"><i class="bi bi-activity text-info me-2"></i>Pemeriksaan BMI Terakhir</h3>
+                    
+                    <!-- Tabel Mewah Kontras Tinggi -->
+                    <div class="table-responsive rounded-4 shadow-lg overflow-hidden border border-white border-opacity-25">
+                        <table class="table table-borderless align-middle text-center mb-0 text-white fs-5" style="background: rgba(255,255,255,0.05);">
+                            <!-- Kepala Tabel Gelap Tegas -->
+                            <thead style="background: rgba(0, 0, 0, 0.4);">
+                                <tr class="text-warning fw-bold">
+                                    <th class="py-3">No</th>
+                                    <th class="py-3">Tanggal Periksa</th>
+                                    <th class="py-3">Berat Badan</th>
+                                    <th class="py-3">Tinggi Badan</th>
+                                    <th class="py-3">Skor BMI</th>
+                                    <th class="py-3">Status Kesehatan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelRiwayatBody" class="fw-medium">
+                                <!-- Baris data full color dimasukkan lewat Javascript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white py-3 text-center">
+    <p class="mb-0">&copy; 2026 FitSnap</p>
+</footer>
+
+<script src="bootsrap-file/js/bootstrap.bundle.min.js"></script>
+
+<!-- SCRIPT LOGIC DASHBOARD & BMI -->
+<script>
+// ==========================================
+// 1. PROTEKSI HALAMAN & AMBIL DATA LOGIN
+// ==========================================
+let sessionUser = JSON.parse(localStorage.getItem("userLogin"));
+
+if (!sessionUser) {
+    alert("Anda harus login terlebih dahulu!");
+    window.location.href = "login.html";
+} else {
+    document.getElementById("profileNama").innerText = "Halo, " + sessionUser.username + "!";
+    document.getElementById("profileEmail").innerText = sessionUser.email;
+}
+
+// ==========================================
+// 2. LOGIKA TAMPIL & HAPUS RIWAYAT FULL COLOR
+// ==========================================
+function muatRiwayat() {
+    let semuaRiwayat = JSON.parse(localStorage.getItem("riwayatBMI")) || [];
+    // Filter data agar hanya memunculkan data milik akun yang sedang login saja
+    let riwayatUser = semuaRiwayat.filter(item => item.username === sessionUser.username);
+    
+    let tabelBody = document.getElementById("tabelRiwayatBody");
+    tabelBody.innerHTML = ""; 
+
+    if (riwayatUser.length === 0) {
+        tabelBody.innerHTML = `<tr><td colspan="6" class="text-center text-white-50 py-5 fs-4">Belum ada riwayat pemeriksaan BMI tercatat.</td></tr>`;
+        return;
+    }
+
+    riwayatUser.forEach((data, index) => {
+        // Corak warna selang-seling baris tabel agar teks kontras tinggi
+        let barisBg = index % 2 === 0 ? "rgba(255,255,255,0.02)" : "rgba(255,255,255,0.08)";
+        
+        let row = `
+            <tr style="background: ${barisBg}; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <td class="py-3">${index + 1}</td>
+                <td class="py-3">${data.tanggal}</td>
+                <td class="py-3">${data.berat} kg</td>
+                <td class="py-3">${data.tinggi} cm</td>
+                <td class="py-3"><span class="badge bg-white text-dark fs-5 shadow-sm px-3">${data.nilaiBmi}</span></td>
+                <td class="py-3"><span class="badge ${data.warnaClass} fs-5 p-2 px-4 shadow rounded-pill">${data.status}</span></td>
+            </tr>
+        `;
+        tabelBody.innerHTML += row;
+    });
+}
+
+function hapusRiwayat() {
+    if (confirm("Apakah Anda yakin ingin menghapus seluruh riwayat pemeriksaan BMI Anda?")) {
+        let semuaRiwayat = JSON.parse(localStorage.getItem("riwayatBMI")) || [];
+        // Menghapus data milik user aktif saja, mempertahankan data user lain
+        let sisaRiwayat = semuaRiwayat.filter(item => item.username !== sessionUser.username);
+        
+        localStorage.setItem("riwayatBMI", JSON.stringify(sisaRiwayat));
+        alert("Riwayat berhasil dihapus.");
+        muatRiwayat(); 
+    }
+}
+
+// Jalankan muat riwayat pertama kali saat halaman diakses
+muatRiwayat();
+
+// ==========================================
+// 3. LOGIKA HITUNG & SIMPAN BMI OTOMATIS
+// ==========================================
+document.getElementById("formBMI").onsubmit = function(e) {
+    e.preventDefault();
+
+    let berat = parseFloat(document.getElementById("berat").value);
+    let tinggiCm = parseFloat(document.getElementById("tinggi").value);
+    
+    let tinggiM = tinggiCm / 100;
+    let bmi = (berat / (tinggiM * tinggiM)).toFixed(1);
+
+    let status = "";
+    let warnaClass = "";
+
+    // Warna status disesuaikan penuh warna (Full-Color) kontras tinggi
+    if (bmi < 18.5) {
+        status = "Kekurangan Berat (Kurus)";
+        warnaClass = "bg-warning text-dark";
+    } else if (bmi >= 18.5 && bmi <= 24.9) {
+        status = "Normal (Ideal)";
+        warnaClass = "bg-success text-white";
+    } else if (bmi >= 25 && bmi <= 29.9) {
+        status = "Kelebihan Berat (Gemuk)";
+        warnaClass = "bg-warning text-dark";
+    } else {
+        status = "Obesitas (Bahaya)";
+        warnaClass = "bg-danger text-white";
+    }
+
+    let boxHasil = document.getElementById("hasilBMI");
+    boxHasil.className = "p-3 rounded-3 text-center fw-bold " + warnaClass;
+    boxHasil.classList.remove("d-none");
+    document.getElementById("bmiNilai").innerText = bmi;
+    document.getElementById("bmiStatus").innerText = status;
+
+    // Masukkan data baru ke basis data array localStorage riwayatBMI
+    let semuaRiwayat = JSON.parse(localStorage.getItem("riwayatBMI")) || [];
+    let waktuSekarang = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+    semuaRiwayat.push({
+        username: sessionUser.username, // Sebagai token pengikat data kepemilikan akun
+        tanggal: waktuSekarang,
+        berat: berat,
+        tinggi: tinggiCm,
+        nilaiBmi: bmi,
+        status: status,
+        warnaClass: warnaClass
+    });
+
+    localStorage.setItem("riwayatBMI", JSON.stringify(semuaRiwayat));
+    
+    // Perbarui tabel secara real-time langsung di bawah tanpa refresh halaman
+    muatRiwayat();
+};
+
+// ==========================================
+// 4. FUNGSI LOGOUT
+// ==========================================
+function logout(event) {
+    event.preventDefault();
+    localStorage.removeItem("userLogin");
+    alert("Anda telah berhasil logout.");
+    window.location.href = "login.html";
+}
+</script>
+</body>
+</html>

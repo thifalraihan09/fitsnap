@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitSnap - Pemantau BMI Kesehatan</title>
+    <link rel="stylesheet" href="bootsrap-file/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/kesehatan/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top" style="background-color: rgba(2, 2, 124, 0.95); box-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold fs-4" href="#beranda">FitSnap</a>
+
+            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <!-- Bagian Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link text-white fw-semibold" href="#beranda">Beranda</a>
+                    <a class="nav-link text-white" href="#tentangkami">Tentang Kami</a>
+                    <a class="nav-link text-white" href="user.html">User</a>
+                    <a class="nav-link text-white" href="#layanan">Layanan</a>
+                    <a class="nav-link text-white" href="#kontak">Kontak</a>
+                    <a class="nav-link text-white" href="login.html">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER / BANNER -->
+    <section id="beranda" class="bg-dua">
+        <img class="header-img w-100" src="assets/kesehatan/header.png" alt="Header">
+    </section>
+
+    <!-- TENTANG KAMI (CARD FULL WIDTH UJUNG KE UJUNG & HIGH CONTRAST) -->
+    <section id="tentangkami" class="py-5 bg-light">
+        <div class="container-fluid px-0"> 
+            
+            <!-- Card Utama Tentang Kami Menggunakan Gradasi Biru Tua Premium -->
+            <div class="card border-0 rounded-0 shadow-lg" style="background: linear-gradient(135deg, rgba(2, 2, 124, 1) 0%, rgba(10, 10, 180, 1) 100%);">
+                <div class="card-body p-4 p-md-5">
+                    <div class="container"> 
+                        
+                        <h2 class="text-center text-white mb-5 fw-bold fs-1 border-bottom pb-3">Tentang Kami</h2>
+                        
+                        <div class="row align-items-center">
+                            <!-- Bagian Logo -->
+                            <div class="col-md-4 mb-4 mb-md-0 text-center">
+                                <div class="p-3 bg-white rounded-circle d-inline-block shadow">
+                                    <img src="assets/kesehatan/logo.png" class="rounded-circle img-fluid" style="max-width: 180px;" alt="Logo FitSnap">
+                                </div>
+                            </div>
+
+                            <!-- Bagian Isi Teks (Putih Tebal, Sang at Kontras dan Jelas) -->
+                            <div class="col-md-8">
+                                <p class="text-white mb-0 fs-5" style="text-align:justify; line-height: 1.9; font-weight: 400; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                                    Selamat datang di <strong class="text-warning">FitSnap</strong>, platform kesehatan digital yang membantu Anda memantau kondisi tubuh dengan mudah, cepat, dan akurat melalui perhitungan BMI (Body Mass Index). Kami percaya bahwa hidup sehat dimulai dari langkah kecil. Dengan FitSnap, Anda dapat mengetahui apakah berat badan Anda sudah ideal berdasarkan tinggi badan, sekaligus mendapatkan wawasan kesehatan yang lebih baik untuk mendukung gaya hidup sehat setiap hari. FitSnap dirancang dengan tampilan yang sederhana, modern, and mudah digunakan sehingga siapa pun dapat melakukan pengecekan BMI kapan saja dan di mana saja. Kami hadir untuk membantu Anda lebih peduli terhadap kesehatan tubuh, meningkatkan kebiasaan hidup sehat, dan membangun masa depan yang lebih baik.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LAYANAN (CARD KATEGORI BMI - FULL COLOR BACKGROUND & SANGAT KONTRAS) -->
+    <section id="layanan" class="bg-dua py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 text-white fw-bold fs-1">Kategori Kesehatan BMI</h2>
+            <div class="row">
+                
+                <!-- Card 1 - Kurus (Warna Kuning Full) -->
+                <div class="col-md-3 my-3">
+                    <div class="card h-100 shadow border-0 bg-warning text-dark rounded-4 overflow-hidden">
+                        <div class="text-center p-3 bg-white bg-opacity-20">
+                            <img src="assets/kesehatan/kurus.png" class="card-img-top img-fluid" style="max-height: 160px; object-fit: contain; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.2));" alt="Kategori Kurus">
+                        </div>
+                        <div class="card-body text-center d-flex flex-column justify-content-between p-4">
+                            <div>
+                                <h4 class="card-title fw-bold border-bottom border-dark border-opacity-25 pb-2">Kekurangan Berat</h4>
+                                <p class="card-text fw-medium mt-3">Hasil nilai indeks massa tubuh (BMI) menunjukkan angka di bawah 18.5.</p>
+                            </div>
+                            <a href="login.html" class="btn btn-dark text-white fw-bold w-100 mt-3 py-2 shadow-sm">Cek Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 - Normal (Warna Hijau Sukses Full) -->
+                <div class="col-md-3 my-3">
+                    <div class="card h-100 shadow border-0 bg-success text-white rounded-4 overflow-hidden">
+                        <div class="text-center p-3 bg-white bg-opacity-20">
+                            <img src="assets/kesehatan/normal.png" class="card-img-top img-fluid" style="max-height: 160px; object-fit: contain; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.2));" alt="Kategori Normal">
+                        </div>
+                        <div class="card-body text-center d-flex flex-column justify-content-between p-4">
+                            <div>
+                                <h4 class="card-title fw-bold border-bottom border-white border-opacity-25 pb-2">Normal (Ideal)</h4>
+                                <p class="card-text fw-medium mt-3">Kondisi tubuh paling prima dengan rentang nilai BMI antara 18.5 sampai 24.9.</p>
+                            </div>
+                            <a href="login.html" class="btn btn-light text-success fw-bold w-100 mt-3 py-2 shadow-sm">Cek Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 - Overweight (Warna Abu-Abu Premium Full) -->
+                <div class="col-md-3 my-3">
+                    <div class="card h-100 shadow border-0 bg-secondary text-white rounded-4 overflow-hidden">
+                        <div class="text-center p-3 bg-white bg-opacity-20">
+                            <img src="assets/kesehatan/overwight.png" class="card-img-top img-fluid" style="max-height: 160px; object-fit: contain; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.2));" alt="Kategori Overweight">
+                        </div>
+                        <div class="card-body text-center d-flex flex-column justify-content-between p-4">
+                            <div>
+                                <h4 class="card-title fw-bold border-bottom border-white border-opacity-25 pb-2">Kelebihan Berat</h4>
+                                <p class="card-text fw-medium mt-3">Kondisi tubuh pra-obesitas dengan rentang nilai BMI antara 25 sampai 29.9.</p>
+                            </div>
+                            <!-- PERBAIKAN: Memperbaiki potongan tag kelas tombol yang terputus -->
+                            <a href="login.html" class="btn btn-light text-secondary fw-bold w-100 mt-3 py-2 shadow-sm">Cek Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 - Obesitas (Warna Merah Danger Full) -->
+                <div class="col-md-3 my-3">
+                    <div class="card h-100 shadow border-0 bg-danger text-white rounded-4 overflow-hidden">
+                        <div class="text-center p-3 bg-white bg-opacity-20">
+                            <img src="assets/kesehatan/obesitas.png" class="card-img-top img-fluid" style="max-height: 160px; object-fit: contain; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.2));" alt="Kategori Obesitas">
+                        </div>
+                        <div class="card-body text-center d-flex flex-column justify-content-between p-4">
+                            <div>
+                                <h4 class="card-title fw-bold border-bottom border-white border-opacity-25 pb-2">Obesitas</h4>
+                                <p class="card-text fw-medium mt-3">Tingkat akumulasi lemak berlebih yang tinggi dengan nilai BMI menyentuh 30 ke atas.</p>
+                            </div>
+                            <a href="login.html" class="btn btn-light text-danger fw-bold w-100 mt-3 py-2 shadow-sm">Cek Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="bg-satu py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 my-3">
+                    <div class="info-area text-dark">
+                        <div class="card shadow rounded-3">
+                            <div class="card-body">
+                                <h3 class="card-title border-bottom pb-2 fw-bold text-primary">Kontak Kami</h3>
+                                <p class="card-text"><strong>Lokasi:</strong> Jl. Sehat Bersama No. 25 Kecamatan Harmoni, Kota Jakarta Selatan, DKI Jakarta 12560</p>
+                                <p><strong>Email:</strong> info@fitsnap.id</p>
+                                <p><strong>Telepon:</strong> (021) 555-8899</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8 my-3">
+                    <div class="map-area shadow rounded overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.407325753674!2d106.81711527586802!3d-6.209885460829435!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f40258cd7d25%3A0x685ae43a68f66fd5!2sSNAP%20Fitness%20Indonesia%20(Head%20Office)!5e0!3m2!1sen!2sid!4v1778484979641!5m2!1sen!2sid" 
+                            width="100%" 
+                            height="300" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-white py-4 text-center" style="background-color: rgba(2, 2, 124, 0.95);">
+        <div class="container">
+            <p class="mb-1 fw-medium">Hak Cipta Pada SMK Dinamika Pembangunan 2 Jakarta</p>
+            <p class="mb-0 text-white-50">UKK_Thifal &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script src="bootsrap-file/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
